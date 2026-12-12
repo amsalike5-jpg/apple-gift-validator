@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Gift Card Help Center</title>
+<style>
+:root{--gold:#f4b400;--ink:#171717;--muted:#666;--line:#e9e9e9;--soft:#fff9e8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+.top-note{background:#171717;color:#fff;text-align:center;padding:10px;font-size:12px;letter-spacing:.5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line);box-shadow:0 2px 8px #0001}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}.brand-icon{width:34px;height:34px;border-radius:11px;background:var(--gold);display:grid;place-items:center;font-size:20px}.brand h1{font-size:16px;margin:0}.brand span{color:#bd8500}
+main{max-width:900px;margin:auto;padding:25px 18px 50px}.intro{text-align:center;padding:25px 10px}.intro h2{font-size:clamp(25px,5vw,36px);margin:0 0 12px}.intro p{color:var(--muted);line-height:1.65;max-width:650px;margin:auto}
+.notice{background:var(--soft);border:1px solid #f1d88b;border-radius:10px;padding:15px;line-height:1.6;margin:15px 0 30px}
+.section-title{text-align:center;margin:30px 0 18px}.section-title h3{font-size:23px;margin:0 0 7px}.section-title p{color:var(--muted);font-size:14px;margin:0}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.category{border:1px solid var(--line);border-radius:12px;padding:20px 14px;text-align:center}.symbol{font-size:30px;margin-bottom:9px}.category h4{margin:0 0 8px;font-size:17px}.category p{font-size:13px;color:var(--muted);line-height:1.5;min-height:40px;margin:0 0 13px}.category a{display:inline-block;background:var(--gold);color:#171717;text-decoration:none;border-radius:7px;padding:11px 14px;font-weight:bold;font-size:13px}
+.safety{background:#f7f7f7;border-radius:12px;padding:20px;margin-top:28px;line-height:1.65}.safety h3{margin:0 0 8px}.safety li{margin:7px 0}
+footer{border-top:3px solid var(--gold);text-align:center;padding:28px 18px;background:#171717;color:#fff}footer p{color:#ddd;font-size:13px;line-height:1.6;max-width:600px;margin:12px auto}footer small{color:#aaa}
+@media(max-width:620px){header{padding:13px 14px}.categories{grid-template-columns:1fr}.category p{min-height:0}main{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<div class="top-note">GIFT CARD HELP · STAY SAFE WHEN CHECKING YOUR BALANCE</div>
+<header>
+  <div aria-hidden="true" style="font-size:23px">☰</div>
+  <a class="brand" href="#home"><div class="brand-icon">🎁</div><h1>GIFT CARD <span>HELP</span></h1></a>
+  <div aria-hidden="true">🔍　👤</div>
+</header>
+<main id="home">
+<section class="intro">
+<h2>Check your gift card safely</h2>
+<p>Use the gift card issuer's official website or the phone number printed on the card to check its balance. This page does not collect gift card numbers, PINs, claim codes, or payment details.</p>
+</section>
+<div class="notice"><strong>Important security notice</strong>Never send your gift card number, PIN, claim code, or a photo of the back of your card to a person or an unfamiliar website. Anyone with the code may be able to spend the balance.</div>
+<section>
+<div class="section-title"><h3>Choose your gift card</h3><p>Continue to the issuer's official website for balance-check instructions.</p></div>
+<div class="categories">
+<article class="category"><div class="symbol">🛍️</div><h4>Amazon</h4><p>Check your gift card balance securely through your Amazon account.</p><a href="https://www.amazon.com/gc/balance" target="_blank" rel="noopener noreferrer">Amazon balance help</a></article>
+<article class="category"><div class="symbol"></div><h4>Apple</h4><p>Get help with Apple Gift Cards and your Apple Account balance.</p><a href="https://support.apple.com/gift-card" target="_blank" rel="noopener noreferrer">Apple gift card help</a></article>
+<article class="category"><div class="symbol">🎮</div><h4>Steam</h4><p>Visit Steam Support for help with Steam Wallet codes and gift cards.</p><a href="https://help.steampowered.com/" target="_blank" rel="noopener noreferrer">Steam Support</a></article>
+<article class="category"><div class="symbol">🛒</div><h4>Walmart</h4><p>Use Walmart's own gift card page for balance enquiries.</p><a href="https://www.walmart.com/cp/gift-cards/96894" target="_blank" rel="noopener noreferrer">Walmart gift cards</a></article>
+<article class="category"><div class="symbol">🎯</div><h4>Other cards</h4><p>Find the issuer's official website using the web address printed on the card.</p><a href="#safety">Read safety tips</a></article>
+<article class="category"><div class="symbol">☎️</div><h4>Need help?</h4><p>Contact the issuer using the support details printed on your card or receipt.</p><a href="#safety">How to stay safe</a></article>
+</div>
+</section>
+<section class="safety" id="safety"><h3>How to protect your gift card</h3><ul>
+<li>Only enter a gift card code on the official issuer website or app.</li>
+<li>Do not share the card number, PIN, claim code, or security code with anyone offering to “validate” it.</li>
+<li>A website cannot safely verify a card's balance just by collecting its code and email address.</li>
+<li>If you think a code has been exposed, contact the issuer immediately through its official support channel.</li>
+</ul></section>
+</main>
+<footer><strong>GIFT CARD HELP CENTER</strong><p>Independent safety information. This website is not affiliated with Amazon, Apple, Steam, Walmart, or any other gift card issuer.</p><small>© 2026 Gift Card Help Center. All rights reserved.</small></footer>
+</body>
+</html>
