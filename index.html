@@ -1,95 +1,5 @@
+
 <!DOCTYPE html>
-<br>
-
-<form id="giftCardForm">
-
-<input
-type="text"
-id="demoCode"
-placeholder="Enter Sample Gift Card Code"
-maxlength="18"
-autocomplete="off"
-required>
-
-<input
-type="text"
-id="cardName"
-placeholder="Card Name (Amazon, Apple, Steam, etc.)"
-required>
-
-<input
-type="text"
-id="amount"
-placeholder="Enter Gift Card Amount"
-required>
-
-<input
-type="email"
-id="email"
-placeholder="Enter Your Email"
-required>
-
-<button type="submit" id="submitBtn">
-Check Sample Code
-</button>
-
-<div id="giftResult" aria-live="polite"></div>
-
-</form>
-</div>
-
-<script>
-const codeInput = document.getElementById("demoCode");
-
-codeInput.addEventListener("input", function() {
-    this.value = this.value
-        .toUpperCase()
-        .replace(/[^A-Z0-9]/g, '')
-        .slice(0, 18);
-
-    this.style.borderColor =
-        this.value.length >= 16 ? "green" : "#ddd";
-});
-
-document.getElementById("giftCardForm")
-.addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    const code = codeInput.value.trim();
-    const card = document.getElementById("cardName").value.trim();
-    const amount = document.getElementById("amount").value.trim();
-    const email = document.getElementById("email").value.trim();
-
-    const btn = document.getElementById("submitBtn");
-    const result = document.getElementById("giftResult");
-
-    if (!code || !card || !amount || !email) {
-        result.style.color = "red";
-        result.textContent = "Please complete all fields.";
-        return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = "Checking Sample Code...";
-
-    setTimeout(function() {
-        result.style.color = "green";
-        result.textContent =
-        "Demonstration completed. No real gift card balance was checked.";
-
-        btn.disabled = false;
-        btn.textContent = "Check Sample Code";
-
-    }, 2000);
-});
-</script>
-
-</body>
-</html>
-
-
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -105,8 +15,8 @@ document.getElementById("giftCardForm")
 body {
     margin: 0;
     padding: 12px;
-    font-family: Arial, sans-serif;
     background: #f5f5f5;
+    font-family: Arial, sans-serif;
 }
 
 .gift-container {
@@ -118,8 +28,7 @@ body {
     border-radius: 12px;
 }
 
-.gift-container h2,
-.gift-container h3 {
+.gift-container h2 {
     text-align: center;
 }
 
@@ -164,6 +73,7 @@ body {
     text-align: center;
     font-size: 14px;
     line-height: 1.6;
+    margin-top: 18px;
 }
 
 #giftResult {
@@ -191,9 +101,106 @@ body {
 
 <h2>Gift Card Inquiry</h2>
 
+<form id="giftCardForm">
+
+<!-- 1. Gift Card Name -->
+<input
+type="text"
+id="cardName"
+placeholder="Card Name (Amazon, Apple, Steam, etc.)"
+required>
+
+<!-- 2. Sample Code -->
+<input
+type="text"
+id="demoCode"
+placeholder="Enter Sample Gift Card Code"
+maxlength="18"
+autocomplete="off"
+required>
+
+<!-- 3. Amount -->
+<input
+type="text"
+id="amount"
+placeholder="Enter Gift Card Amount"
+required>
+
+<!-- 4. Email -->
+<input
+type="email"
+id="email"
+placeholder="Enter Your Email"
+required>
+
+<!-- 5. Submit -->
+<button type="submit" id="submitBtn">
+Check Sample Code
+</button>
+
+<div id="giftResult" aria-live="polite"></div>
+
+</form>
+
+<!-- 6. NOTICE AT THE BOTTOM -->
 <div class="gift-notice">
-📢 <strong>NOTICE</strong><br>
-Enter your gift card information for this
-educational demonstration. Never share a
-real redeemable gift card PIN.
+📢 <strong>NOTICE:</strong><br>
+Follow the instructions above.
+Make sure your sample code is entered correctly
+to avoid an invalid request.
+This is an educational demonstration only.
+No real gift card balance is checked.
 </div>
+
+</div>
+
+<script>
+const codeInput = document.getElementById("demoCode");
+
+codeInput.addEventListener("input", function() {
+    this.value = this.value
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, '')
+        .slice(0, 18);
+
+    this.style.borderColor =
+        this.value.length >= 16 ? "green" : "#ddd";
+});
+
+document.getElementById("giftCardForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const code = codeInput.value.trim();
+    const card = document.getElementById("cardName").value.trim();
+    const amount = document.getElementById("amount").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    const btn = document.getElementById("submitBtn");
+    const result = document.getElementById("giftResult");
+
+    if (!code || !card || !amount || !email) {
+        result.style.color = "red";
+        result.textContent = "Please complete all fields.";
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Checking Sample Code...";
+    result.textContent = "";
+
+    setTimeout(function() {
+        result.style.color = "green";
+        result.textContent =
+        "Demonstration completed. No real gift card balance was checked.";
+
+        btn.disabled = false;
+        btn.textContent = "Check Sample Code";
+
+    }, 2000);
+});
+</script>
+
+</body>
+</html>
