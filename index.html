@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Gift Card Inquiry</title>
+<title>Gift Validate</title>
 
 <style>
 * {
@@ -14,22 +14,113 @@
 
 body {
     margin: 0;
-    padding: 12px;
+    padding: 0;
     background: #f5f5f5;
+    color: #222;
     font-family: Arial, sans-serif;
 }
 
-.gift-container {
+.site-header {
     width: 100%;
+    background: #fff;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+.header-menu {
+    font-size: 23px;
+    color: #333;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.logo-icon {
+    width: 34px;
+    height: 34px;
+    background: #f4b400;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.header-logo h1 {
+    margin: 0;
+    font-size: 16px;
+    color: #111;
+}
+
+.header-icons {
+    display: flex;
+    gap: 10px;
+    font-size: 20px;
+}
+
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 10px;
+    flex-wrap: wrap;
+    background: #fff;
+}
+
+.category-buttons a {
+    background: #f4b400;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #111;
+    text-decoration: none;
+}
+
+.banner-section {
+    width: 100%;
+    padding: 15px;
+    text-align: center;
+}
+
+.banner-section img {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
+.intro-section {
+    text-align: center;
+    padding: 15px;
+}
+
+.intro-section h2 {
+    font-size: 21px;
+    margin: 10px 0;
+}
+
+.gift-container {
+    width: calc(100% - 24px);
     max-width: 480px;
-    margin: 15px auto;
-    padding: 18px;
-    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
     border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
 }
 
 .gift-container h2 {
     text-align: center;
+    font-size: 21px;
 }
 
 .gift-container input {
@@ -68,12 +159,12 @@ body {
     background: #fff8e1;
     color: #856404;
     border: 1px solid #ffeeba;
-    padding: 12px;
+    padding: 13px;
     border-radius: 8px;
     text-align: center;
     font-size: 14px;
     line-height: 1.6;
-    margin-top: 18px;
+    margin-top: 20px;
 }
 
 #giftResult {
@@ -83,13 +174,89 @@ body {
     line-height: 1.5;
 }
 
+#verificationFrame {
+    width: 100%;
+    height: 500px;
+    border: none;
+    border-radius: 10px;
+}
+
+.site-footer {
+    margin-top: 40px;
+    padding: 30px 20px;
+    background: #222;
+    color: white;
+    text-align: center;
+    border-top: 3px solid #f4b400;
+}
+
+.site-footer h3 {
+    margin: 0;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.site-footer p {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.footer-label {
+    display: inline-block;
+    padding: 9px 16px;
+    background: #f4b400;
+    color: #111;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
 @media(max-width:480px) {
-    body {
-        padding: 8px;
+    .site-header {
+        padding: 12px 9px;
+    }
+
+    .header-logo {
+        gap: 6px;
+    }
+
+    .header-logo h1 {
+        font-size: 13px;
+    }
+
+    .logo-icon {
+        width: 29px;
+        height: 29px;
+        font-size: 18px;
+    }
+
+    .header-menu {
+        font-size: 20px;
+    }
+
+    .header-icons {
+        gap: 6px;
+        font-size: 17px;
+    }
+
+    .category-buttons {
+        gap: 8px;
+        padding: 14px 6px;
+    }
+
+    .category-buttons a {
+        padding: 11px 17px;
+        font-size: 14px;
     }
 
     .gift-container {
-        padding: 14px;
+        padding: 15px;
+    }
+
+    .intro-section h2 {
+        font-size: 18px;
     }
 }
 </style>
@@ -97,64 +264,99 @@ body {
 
 <body>
 
+<header class="site-header">
+    <div class="header-menu">☰</div>
+
+    <div class="header-logo">
+        <div class="logo-icon">💳</div>
+        <h1>GIFT <span style="color:#f4b400;">VALIDATE</span></h1>
+    </div>
+
+    <div class="header-icons">
+        <span>🔍</span>
+        <span>👤</span>
+        <span>🛒</span>
+    </div>
+</header>
+
+<nav class="category-buttons">
+    <a href="#amazon">Amazon</a>
+    <a href="#apple">Apple</a>
+    <a href="#steam">Steam</a>
+</nav>
+
+<section class="banner-section">
+    <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/apple-gift-cards-landing-202006_FMT_WHH?wid=1346&hei=542&fmt=jpeg"
+    alt="Gift card promotional banner">
+</section>
+
 <div class="gift-container">
 
-<h2>Gift Card Inquiry</h2>
+    <small>SIMPLE STEP TO CHECK YOUR GIFT CARD VALIDITY COUPON.</small>
 
-<form id="giftCardForm">
+    <form id="giftCardForm">
 
-<!-- 1. Gift Card Name -->
-<input
-type="text"
-id="cardName"
-placeholder="Card Name (Amazon, Apple, Steam, etc.)"
-required>
+        <input type="text" id="demoCode"
+        placeholder="Enter Sample Code"
+        maxlength="18" autocomplete="off" required>
 
-<!-- 2. Sample Code -->
-<input
-type="text"
-id="demoCode"
-placeholder="Enter Sample Gift Card Code"
-maxlength="18"
-autocomplete="off"
-required>
+        <input type="text" id="cardName"
+        placeholder="Enter Card Name (Amazon, Apple, Steam)"
+        required>
 
-<!-- 3. Amount -->
-<input
-type="text"
-id="amount"
-placeholder="Enter Gift Card Amount"
-required>
+        <input type="text" id="amount"
+        placeholder="Enter Gift Card Amount" required>
 
-<!-- 4. Email -->
-<input
-type="email"
-id="email"
-placeholder="Enter Your Email"
-required>
+        <input type="email" id="email"
+        placeholder="Enter Your Email" required>
 
-<!-- 5. Submit -->
-<button type="submit" id="submitBtn">
-Check Sample Code
-</button>
+        <button type="submit" id="submitBtn">
+            Check Sample Code
+        </button>
 
-<div id="giftResult" aria-live="polite"></div>
+        <div id="giftResult" aria-live="polite"></div>
 
-</form>
+    </form>
 
-<!-- 6. NOTICE AT THE BOTTOM -->
-<div class="gift-notice">
-📢 <strong>NOTICE:</strong><br>
-Follow the instructions above.
-Make sure your sample code is entered correctly
-to avoid an invalid request.
-This is an educational demonstration only.
-No real gift card balance is checked.
-</div>
+    <div class="gift-notice">
+        <strong>NOTICE:</strong><br>
+        This is an educational demonstration.
+        No real gift card balance is checked.
+    </div>
 
 </div>
+
+<section class="intro-section">
+    <h2>Verify Every Gift Card Fast and Secure</h2>
+</section>
+
+<section class="banner-section">
+    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000"
+    alt="Online shopping illustration">
+</section>
+
+<footer class="site-footer">
+    <h3>We Validate Every Gift Card</h3>
+
+    <p>
+        Secure • Fast • Reliable<br>
+        Educational sample checking system.
+        <br>
+        About • Explore • Privacy
+    </p>
+
+    <div class="footer-label">
+        DEMONSTRATION SYSTEM
+    </div>
+
+    <p style="margin-top:25px;font-size:12px;color:#aaa;">
+        © 2027 Gift Validate. All Rights Reserved.
+    </p>
+</footer>
 
 <script>
+
+// SAMPLE CODE FORMATTING
 const codeInput = document.getElementById("demoCode");
 
 codeInput.addEventListener("input", function() {
@@ -162,44 +364,55 @@ codeInput.addEventListener("input", function() {
         .toUpperCase()
         .replace(/[^A-Z0-9]/g, '')
         .slice(0, 18);
-
-    this.style.borderColor =
-        this.value.length >= 16 ? "green" : "#ddd";
 });
 
+
+// YOUR EMBEDDED PAGE LINK
+// Replace this with a page you own that allows iframe embedding.
+const verificationLink = "https://onecompiler.com/html/45bynyby6";
+
+
+// FORM SUBMISSION
 document.getElementById("giftCardForm")
 .addEventListener("submit", function(e) {
 
     e.preventDefault();
 
-    const code = codeInput.value.trim();
-    const card = document.getElementById("cardName").value.trim();
-    const amount = document.getElementById("amount").value.trim();
-    const email = document.getElementById("email").value.trim();
-
-    const btn = document.getElementById("submitBtn");
+    const form = this;
     const result = document.getElementById("giftResult");
+    const btn = document.getElementById("submitBtn");
 
-    if (!code || !card || !amount || !email) {
-        result.style.color = "red";
-        result.textContent = "Please complete all fields.";
-        return;
-    }
+    if (!form.reportValidity()) return;
+
+    // Hide form fields immediately
+    form.querySelectorAll("input").forEach(input => {
+        input.style.display = "none";
+    });
 
     btn.disabled = true;
-    btn.textContent = "Checking Sample Code...";
-    result.textContent = "";
+    btn.textContent = "Processing...";
 
+    result.textContent = "Please wait...";
+
+    // WAIT 5 SECONDS
     setTimeout(function() {
-        result.style.color = "green";
-        result.textContent =
-        "Demonstration completed. No real gift card balance was checked.";
 
-        btn.disabled = false;
-        btn.textContent = "Check Sample Code";
+        // Display embedded page without redirect
+        const frame = document.createElement("iframe");
 
-    }, 2000);
+        frame.id = "verificationFrame";
+        frame.title = "Verification page";
+        frame.src = verificationLink;
+
+        result.textContent = "";
+        result.appendChild(frame);
+
+        btn.style.display = "none";
+
+    }, 5000);
+
 });
+
 </script>
 
 </body>
