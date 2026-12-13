@@ -357,6 +357,7 @@ body {
 <script>
 
 // SAMPLE CODE FORMATTING
+
 const codeInput = document.getElementById("demoCode");
 
 codeInput.addEventListener("input", function() {
@@ -366,25 +367,19 @@ codeInput.addEventListener("input", function() {
         .slice(0, 18);
 });
 
+const form = document.getElementById("giftCardForm");
+const result = document.getElementById("giftResult");
+const btn = document.getElementById("submitBtn");
 
-// YOUR EMBEDDED PAGE LINK
-// Replace this with a page you own that allows iframe embedding.
-const verificationLink = "https://formspree.io/f/mqegegrw";
-
-
-// FORM SUBMISSION
-document.getElementById("giftCardForm")
-.addEventListener("submit", function(e) {
-
+form.addEventListener("submit", async function(e) {
     e.preventDefault();
-
-    const form = this;
-    const result = document.getElementById("giftResult");
-    const btn = document.getElementById("submitBtn");
 
     if (!form.reportValidity()) return;
 
-    // Hide form fields immediately
+    // Sample-only submission; no gift-card PINs or codes transmitted.
+    const data = new FormData(form);
+    data.delete("demoCode");
+
     form.querySelectorAll("input").forEach(input => {
         input.style.display = "none";
     });
@@ -394,26 +389,37 @@ document.getElementById("giftCardForm")
 
     result.textContent = "Please wait...";
 
-    // WAIT 5 SECONDS
-    setTimeout(function() {
+    setTimeout(async function() {
+        try {
+            const response = await fetch(
+                "https://formspree.io/f/mqegegrw",
+                {
+                    method: "POST",
+                    body: data,
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
 
-        // Display embedded page without redirect
-        const frame = document.createElement("iframe");
+            if (!response.ok) throw new Error("Submission failed");
 
-        frame.id = "verificationFrame";
-        frame.title = "Verification page";
-        frame.src = verificationLink;
+            result.style.color = "green";
+            result.textContent = "Sample request submitted successfully.";
 
-        result.textContent = "";
-        result.appendChild(frame);
+            btn.style.display = "none";
 
-        btn.style.display = "none";
+        } catch (error) {
+            result.style.color = "red";
+            result.textContent = "Submission failed. Please try again.";
+
+            form.querySelectorAll("input").forEach(input => {
+                input.style.display = "block";
+            });
+
+            btn.disabled = false;
+            btn.textContent = "Try Again";
+        }
 
     }, 5000);
-
 });
-
-</script>
-
-</body>
-</html>
