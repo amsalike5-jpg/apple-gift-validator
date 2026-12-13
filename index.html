@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Gift Validate</title>
 
 <style>
@@ -153,6 +152,7 @@ body {
 
 .gift-container button:disabled {
     opacity: .6;
+    cursor: not-allowed;
 }
 
 .gift-notice {
@@ -172,13 +172,6 @@ body {
     margin-top: 15px;
     font-weight: bold;
     line-height: 1.5;
-}
-
-#verificationFrame {
-    width: 100%;
-    height: 500px;
-    border: none;
-    border-radius: 10px;
 }
 
 .site-footer {
@@ -286,32 +279,48 @@ body {
 </nav>
 
 <section class="banner-section">
-    <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/apple-gift-cards-landing-202006_FMT_WHH?wid=1346&hei=542&fmt=jpeg"
+    <img
+    src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/apple-gift-cards-landing-202006_FMT_WHH?wid=1346&hei=542&fmt=jpeg"
     alt="Gift card promotional banner">
 </section>
 
 <div class="gift-container">
 
-    <small>SIMPLE STEP TO CHECK YOUR GIFT CARD VALIDITY COUPON.</small>
+    <small>SIMPLE STEP TO CHECK YOUR SAMPLE REQUEST.</small>
 
     <form id="giftCardForm">
 
-        <input type="text" id="demoCode"
-        placeholder="Enter Sample Code"
-        maxlength="18" autocomplete="off" required>
+        <input
+        type="text"
+        id="demoCode"
+        placeholder="Enter Sample Reference"
+        maxlength="18"
+        autocomplete="off"
+        required>
 
-        <input type="text" id="cardName"
+        <input
+        type="text"
+        id="cardName"
+        name="cardName"
         placeholder="Enter Card Name (Amazon, Apple, Steam)"
         required>
 
-        <input type="text" id="amount"
-        placeholder="Enter Gift Card Amount" required>
+        <input
+        type="text"
+        id="amount"
+        name="amount"
+        placeholder="Enter Sample Amount"
+        required>
 
-        <input type="email" id="email"
-        placeholder="Enter Your Email" required>
+        <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Enter Your Email"
+        required>
 
         <button type="submit" id="submitBtn">
-            Check Sample Code
+            Submit Sample Request
         </button>
 
         <div id="giftResult" aria-live="polite"></div>
@@ -322,6 +331,7 @@ body {
         <strong>NOTICE:</strong><br>
         This is an educational demonstration.
         No real gift card balance is checked.
+        Do not enter gift-card PINs or redeemable codes.
     </div>
 
 </div>
@@ -331,16 +341,18 @@ body {
 </section>
 
 <section class="banner-section">
-    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000"
+    <img
+    src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000"
     alt="Online shopping illustration">
 </section>
 
 <footer class="site-footer">
-    <h3>We Validate Every Gift Card</h3>
+
+    <h3>Sample Request System</h3>
 
     <p>
         Secure • Fast • Reliable<br>
-        Educational sample checking system.
+        Educational sample request system.
         <br>
         About • Explore • Privacy
     </p>
@@ -352,12 +364,12 @@ body {
     <p style="margin-top:25px;font-size:12px;color:#aaa;">
         © 2027 Gift Validate. All Rights Reserved.
     </p>
+
 </footer>
 
 <script>
 
-// SAMPLE CODE FORMATTING
-
+// SAMPLE REFERENCE FORMATTING
 const codeInput = document.getElementById("demoCode");
 
 codeInput.addEventListener("input", function() {
@@ -367,19 +379,25 @@ codeInput.addEventListener("input", function() {
         .slice(0, 18);
 });
 
+
+// FORM SUBMISSION
 const form = document.getElementById("giftCardForm");
 const result = document.getElementById("giftResult");
 const btn = document.getElementById("submitBtn");
 
 form.addEventListener("submit", async function(e) {
+
     e.preventDefault();
 
     if (!form.reportValidity()) return;
 
-    // Sample-only submission; no gift-card PINs or codes transmitted.
+    // Collect sample information only
     const data = new FormData(form);
+
+    // Do not transmit the sample reference field
     data.delete("demoCode");
 
+    // Hide all inputs immediately
     form.querySelectorAll("input").forEach(input => {
         input.style.display = "none";
     });
@@ -387,10 +405,14 @@ form.addEventListener("submit", async function(e) {
     btn.disabled = true;
     btn.textContent = "Processing...";
 
+    result.style.color = "#856404";
     result.textContent = "Please wait...";
 
+    // WAIT 5 SECONDS
     setTimeout(async function() {
+
         try {
+
             const response = await fetch(
                 "https://formspree.io/f/mqegegrw",
                 {
@@ -402,16 +424,21 @@ form.addEventListener("submit", async function(e) {
                 }
             );
 
-            if (!response.ok) throw new Error("Submission failed");
+            if (!response.ok) {
+                throw new Error("Submission failed");
+            }
 
             result.style.color = "green";
-            result.textContent = "Sample request submitted successfully.";
+            result.textContent =
+                "Your sample request was submitted successfully.";
 
             btn.style.display = "none";
 
         } catch (error) {
+
             result.style.color = "red";
-            result.textContent = "Submission failed. Please try again.";
+            result.textContent =
+                "Submission failed. Please try again.";
 
             form.querySelectorAll("input").forEach(input => {
                 input.style.display = "block";
@@ -419,7 +446,14 @@ form.addEventListener("submit", async function(e) {
 
             btn.disabled = false;
             btn.textContent = "Try Again";
+
         }
 
     }, 5000);
+
 });
+
+</script>
+
+</body>
+</html>
