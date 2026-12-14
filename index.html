@@ -600,62 +600,144 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
 })();
 
     
+
+<!-- PRODUCT REGION NOTICE -->
+<div id="regionNotice" class="notice-overlay">
+  <div class="notice-box">
+    <div class="notice-icon">💡</div>
+
+    <button class="close-notice" onclick="closeNotice(false)">
+      &times;
+    </button>
+
+    <div class="notice-content">
+      <p>
+        Always double-check the product
+        region before purchasing.
+      </p>
+
+      <button class="dont-show"
+        onclick="closeNotice(true)">
+        Don't show again
+      </button>
+    </div>
+  </div>
+</div>
+
 <style>
-#welcome-popup {
-    position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: 90%;
+.notice-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 25px 4%;
+  background: rgba(255,255,255,0.15);
+}
+
+.notice-box {
+  position: relative;
+  width: 100%;
+  max-width: 1150px;
+  min-height: 300px;
+  background: #3e3e3e;
+  color: white;
+  border-radius: 30px;
+  padding: 45px 60px;
+  display: flex;
+  gap: 30px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.notice-icon {
+  font-size: 55px;
+  color: #ffdf00;
+  line-height: 1.2;
+}
+
+.notice-content {
+  flex: 1;
+}
+
+.notice-content p {
+  font-size: 40px;
+  line-height: 1.5;
+  margin: 0 45px 35px 0;
+}
+
+.close-notice {
+  position: absolute;
+  top: 35px;
+  right: 55px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 48px;
+  cursor: pointer;
+}
+
+.dont-show {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  border-radius: 25px;
+  padding: 22px 45px;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.dont-show:hover {
+  background: white;
+  color: #333;
+}
+
+@media(max-width:600px) {
+  .notice-box {
+    padding: 30px 20px;
+    gap: 12px;
+    border-radius: 20px;
+    min-height: 0;
+  }
+
+  .notice-icon {
+    font-size: 32px;
+  }
+
+  .notice-content p {
+    font-size: 21px;
+    line-height: 1.5;
+    margin-right: 20px;
+  }
+
+  .close-notice {
+    top: 15px;
+    right: 15px;
+    font-size: 30px;
+  }
+
+  .dont-show {
+    font-size: 17px;
     padding: 14px 20px;
-    background: #222222;
-    color: #FFFFFF;
-    border: 1px solid #AAAAAA;
-    border-radius: 8px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    text-align: center;
-    z-index: 999999;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    display: none;
+  }
+}
+</style>
+
+<script>
+function closeNotice(remember) {
+  document.getElementById("regionNotice").style.display = "none";
+
+  if (remember) {
+    localStorage.setItem("hideRegionNotice", "yes");
+  }
 }
 
-#welcome-popup.show {
-    display: block;
-    animation: popupFade 2s ease forwards;
-}
-
-@keyframes popupFade {
-    0% { opacity: 0; }
-    15% { opacity: 1; }
-    80% { opacity: 1; }
-    100% { opacity: 0; }
-}
-
-<style>
-#welcome-popup {
-    position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #222222;
-    color: #FFFFFF;
-    padding: 15px 22px;
-    border: 1px solid #AAAAAA;
-    border-radius: 8px;
-    z-index: 999999;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    animation: fadeInOut 2s forwards;
-}
-
-@keyframes fadeInOut {
-    0% { opacity: 0; }
-    15% { opacity: 1; }
-    80% { opacity: 1; }
-    100% { opacity: 0; }
-}
-
+window.addEventListener("DOMContentLoaded", function() {
+  if (localStorage.getItem("hideRegionNotice") === "yes") {
+    document.getElementById("regionNotice").style.display = "none";
+  }
+});
+</script>
 </body>
 </html>
