@@ -509,5 +509,56 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
 <script>
 
 
+<style>
+#welcome-popup {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222222;
+    color: #FFFFFF;
+    padding: 14px 24px;
+    border: 1px solid #AAAAAA;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    z-index: 99999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    opacity: 0;
+    animation: welcomeShow 2s ease forwards;
+}
+
+@keyframes welcomeShow {
+    0% {
+        opacity: 0;
+        visibility: visible;
+    }
+    10% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+</style>
+
+<div id="welcome-popup">
+    Welcome! We're glad to have you here.
+</div>
+
+<script>
+window.addEventListener("load", function() {
+    const popup = document.getElementById("welcome-popup");
+
+    setTimeout(function() {
+        popup.remove();
+    }, 2000);
+});
+</script>
+
 </body>
 </html>
