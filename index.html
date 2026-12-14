@@ -507,29 +507,7 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
         © 2027 Gift Validate. All Rights Reserved.
     </p>
 
-</footer>   
-<!-- PRODUCT REGION NOTICE -->
-<div id="regionNotice" class="region-overlay">
-  <div class="region-box">
-
-    <div class="region-icon">🎉</div>
-
-    <button class="region-close" onclick="closeRegionNotice(false)">
-      &times;
-    </button>
-
-    <div class="region-content">
-      <p>Welcome to the Gift Card Validation Portal.</p>
-
-      <button class="region-dont-show"
-        onclick="closeRegionNotice(true)">
-        Don't show again
-      </button>
-    </div>
-
-  </div>
-</div>
-
+</footer>     
 <style>
 .region-overlay {
   position: fixed;
@@ -538,25 +516,25 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 18px 12px;
-  background: rgba(0,0,0,0.12);
+  padding: 12px;
+  background: rgba(0,0,0,0.10);
 }
 
 .region-box {
   position: relative;
   width: 100%;
-  max-width: 400px;
+  max-width: 270px;
   background: #404040;
   color: white;
-  border-radius: 12px;
-  padding: 18px;
+  border-radius: 9px;
+  padding: 11px;
   display: flex;
-  gap: 10px;
+  gap: 7px;
   font-family: Arial, sans-serif;
 }
 
 .region-icon {
-  font-size: 23px;
+  font-size: 17px;
 }
 
 .region-content {
@@ -564,19 +542,19 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
 }
 
 .region-content p {
-  font-size: 16px;
+  font-size: 12px;
   line-height: 1.4;
-  margin: 4px 20px 15px 0;
+  margin: 3px 15px 10px 0;
 }
 
 .region-close {
   position: absolute;
-  top: 7px;
-  right: 12px;
+  top: 4px;
+  right: 8px;
   background: none;
   border: none;
   color: white;
-  font-size: 23px;
+  font-size: 18px;
   cursor: pointer;
 }
 
@@ -584,38 +562,11 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
   background: transparent;
   color: white;
   border: 1px solid white;
-  border-radius: 18px;
-  padding: 7px 14px;
-  font-size: 12px;
+  border-radius: 15px;
+  padding: 5px 9px;
+  font-size: 10px;
   cursor: pointer;
 }
-
-.region-dont-show:hover {
-  background: white;
-  color: #333;
-}
 </style>
-
-<script>
-(function() {
-  const popup = document.getElementById("regionNotice");
-  const storageKey = "regionNoticeDismissed_v2";
-
-  window.closeRegionNotice = function(remember) {
-    popup.style.display = "none";
-    if (remember) {
-      try {
-        localStorage.setItem(storageKey, "yes");
-      } catch (e) {}
-    }
-  };
-
-  try {
-    if (localStorage.getItem(storageKey) === "yes") {
-      popup.style.display = "none";
-    }
-  } catch (e) {}
-})();
-</script>
 </body>
 </html>
