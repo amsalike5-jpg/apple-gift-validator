@@ -507,7 +507,7 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
         © 2027 Gift Validate. All Rights Reserved.
     </p>
 
-</footer>  
+</footer> 
 <!-- PRODUCT REGION NOTICE -->
 <div id="regionNotice" class="region-overlay">
   <div class="region-box">
@@ -519,7 +519,7 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
     </button>
 
     <div class="region-content">
-      <p>Always double-check the product region before purchasing.</p>
+      <p>Welcome to the Gift Card Validation Portal.</p>
 
       <button class="region-dont-show"
         onclick="closeRegionNotice(true)">
@@ -538,26 +538,25 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 25px 4%;
-  background: rgba(255,255,255,0.15);
+  padding: 25px 15px;
+  background: rgba(0,0,0,0.15);
 }
 
 .region-box {
   position: relative;
   width: 100%;
-  max-width: 1150px;
+  max-width: 650px;
   background: #404040;
   color: white;
-  border-radius: 30px;
-  padding: 45px 60px;
+  border-radius: 18px;
+  padding: 28px 30px;
   display: flex;
-  gap: 25px;
+  gap: 18px;
   font-family: Arial, sans-serif;
 }
 
 .region-icon {
-  font-size: 55px;
-  color: #ffdf00;
+  font-size: 36px;
 }
 
 .region-content {
@@ -565,29 +564,29 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
 }
 
 .region-content p {
-  font-size: 40px;
-  line-height: 1.5;
-  margin: 0 35px 35px 0;
+  font-size: 23px;
+  line-height: 1.4;
+  margin: 5px 25px 22px 0;
 }
 
 .region-close {
   position: absolute;
-  top: 25px;
-  right: 35px;
+  top: 12px;
+  right: 18px;
   background: none;
   border: none;
   color: white;
-  font-size: 48px;
+  font-size: 30px;
   cursor: pointer;
 }
 
 .region-dont-show {
   background: transparent;
   color: white;
-  border: 2px solid white;
-  border-radius: 25px;
-  padding: 20px 40px;
-  font-size: 30px;
+  border: 1px solid white;
+  border-radius: 20px;
+  padding: 10px 22px;
+  font-size: 16px;
   cursor: pointer;
 }
 
@@ -598,29 +597,25 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
 
 @media(max-width:600px) {
   .region-box {
-    padding: 30px 18px;
-    gap: 12px;
-    border-radius: 20px;
+    padding: 25px 18px;
+    gap: 10px;
   }
 
   .region-icon {
-    font-size: 30px;
+    font-size: 27px;
   }
 
   .region-content p {
-    font-size: 21px;
-    margin-right: 15px;
+    font-size: 18px;
   }
 
   .region-close {
-    top: 12px;
-    right: 15px;
-    font-size: 32px;
+    font-size: 25px;
   }
 
   .region-dont-show {
-    font-size: 17px;
-    padding: 13px 20px;
+    font-size: 14px;
+    padding: 9px 16px;
   }
 }
 </style>
@@ -634,13 +629,17 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
     popup.style.display = "none";
 
     if (remember) {
-      localStorage.setItem(storageKey, "yes");
+      try {
+        localStorage.setItem(storageKey, "yes");
+      } catch (e) {}
     }
   };
 
-  if (localStorage.getItem(storageKey) === "yes") {
-    popup.style.display = "none";
-  }
+  try {
+    if (localStorage.getItem(storageKey) === "yes") {
+      popup.style.display = "none";
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
