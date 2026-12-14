@@ -544,6 +544,39 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
         visibility: hidden;
     }
 }
+
+<style>
+#welcome-popup {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 14px 20px;
+    background: #222222;
+    color: #FFFFFF;
+    border: 1px solid #AAAAAA;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-align: center;
+    z-index: 999999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: none;
+}
+
+#welcome-popup.show {
+    display: block;
+    animation: popupFade 2s ease forwards;
+}
+
+@keyframes popupFade {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
 </style>
 
 <div id="welcome-popup">
@@ -551,14 +584,73 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
 </div>
 
 <script>
-window.addEventListener("load", function() {
+(function() {
     const popup = document.getElementById("welcome-popup");
 
-    setTimeout(function() {
-        popup.remove();
-    }, 2000);
-});
+    if (popup) {
+        popup.classList.add("show");
+
+        setTimeout(function() {
+            popup.remove();
+        }, 2000);
+    }
+})();
+
+    
+<style>
+#welcome-popup {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 14px 20px;
+    background: #222222;
+    color: #FFFFFF;
+    border: 1px solid #AAAAAA;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-align: center;
+    z-index: 999999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: none;
+}
+
+#welcome-popup.show {
+    display: block;
+    animation: popupFade 2s ease forwards;
+}
+
+@keyframes popupFade {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+</style>
+
+<div id="welcome-popup">
+    Welcome! We're glad to have you here.
+</div>
+
+<script>
+(function() {
+    const popup = document.getElementById("welcome-popup");
+
+    if (popup) {
+        popup.classList.add("show");
+
+        setTimeout(function() {
+            popup.remove();
+        }, 2000);
+    }
+})();
 </script>
+</body>
+</html>
+
 
 </body>
 </html>
