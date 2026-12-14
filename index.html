@@ -508,7 +508,8 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
     </p>
 
 </footer>   
-<!-- TINY WELCOME NOTICE -->
+
+<!-- PRODUCT REGION NOTICE -->
 <div id="regionNotice" class="region-overlay">
   <div class="region-box">
 
@@ -538,25 +539,26 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 10px;
-  background: rgba(0,0,0,0.08);
+  padding: 18px 12px;
+  background: rgba(0,0,0,0.12);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .region-box {
   position: relative;
   width: 100%;
-  max-width: 220px;
+  max-width: 400px;
   background: #404040;
   color: white;
-  border-radius: 7px;
-  padding: 9px;
+  border-radius: 12px;
+  padding: 18px;
   display: flex;
-  gap: 5px;
+  gap: 10px;
   font-family: Arial, sans-serif;
 }
 
 .region-icon {
-  font-size: 15px;
+  font-size: 23px;
 }
 
 .region-content {
@@ -564,19 +566,19 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
 }
 
 .region-content p {
-  font-size: 10px;
+  font-size: 16px;
   line-height: 1.4;
-  margin: 3px 12px 8px 0;
+  margin: 4px 20px 15px 0;
 }
 
 .region-close {
   position: absolute;
-  top: 2px;
-  right: 5px;
+  top: 7px;
+  right: 12px;
   background: none;
   border: none;
   color: white;
-  font-size: 15px;
+  font-size: 23px;
   cursor: pointer;
 }
 
@@ -584,10 +586,22 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
   background: transparent;
   color: white;
   border: 1px solid white;
-  border-radius: 12px;
-  padding: 4px 7px;
-  font-size: 9px;
+  border-radius: 18px;
+  padding: 7px 14px;
+  font-size: 12px;
   cursor: pointer;
+}
+
+.region-dont-show:hover {
+  background: white;
+  color: #333;
+}
+
+/* SLIDE UP ANIMATION */
+.region-overlay.slide-away {
+  opacity: 0;
+  transform: translateY(-120%);
+  pointer-events: none;
 }
 </style>
 
@@ -597,20 +611,31 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
   const storageKey = "regionNoticeDismissed_v2";
 
   window.closeRegionNotice = function(remember) {
-    popup.style.display = "none";
+    popup.classList.add("slide-away");
 
     if (remember) {
       try {
         localStorage.setItem(storageKey, "yes");
       } catch (e) {}
     }
+
+    setTimeout(function() {
+      popup.style.display = "none";
+    }, 600);
   };
 
   try {
     if (localStorage.getItem(storageKey) === "yes") {
       popup.style.display = "none";
+      return;
     }
   } catch (e) {}
+
+  // Automatically disappear after 4 seconds
+  setTimeout(function() {
+    closeRegionNotice(false);
+  }, 4000);
+
 })();
 </script>
 </body>
