@@ -629,28 +629,41 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
     80% { opacity: 1; }
     100% { opacity: 0; }
 }
+
+<style>
+#welcome-popup {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222222;
+    color: #FFFFFF;
+    padding: 15px 22px;
+    border: 1px solid #AAAAAA;
+    border-radius: 8px;
+    z-index: 999999;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    animation: fadeInOut 2s forwards;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
 </style>
 
 <div id="welcome-popup">
-    Welcome! We're glad to have you here.
+    Welcome to Gift Validate! We're glad to have you here.
 </div>
 
 <script>
-(function() {
+setTimeout(function() {
     const popup = document.getElementById("welcome-popup");
-
-    if (popup) {
-        popup.classList.add("show");
-
-        setTimeout(function() {
-            popup.remove();
-        }, 2000);
-    }
-})();
+    if (popup) popup.remove();
+}, 2000);
 </script>
-</body>
-</html>
-
-
 </body>
 </html>
