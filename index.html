@@ -507,7 +507,7 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
         © 2027 Gift Validate. All Rights Reserved.
     </p>
 
-</footer> 
+</footer>   
 <!-- PRODUCT REGION NOTICE -->
 <div id="regionNotice" class="region-overlay">
   <div class="region-box">
@@ -538,25 +538,25 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 25px 15px;
-  background: rgba(0,0,0,0.15);
+  padding: 18px 12px;
+  background: rgba(0,0,0,0.12);
 }
 
 .region-box {
   position: relative;
   width: 100%;
-  max-width: 650px;
+  max-width: 400px;
   background: #404040;
   color: white;
-  border-radius: 18px;
-  padding: 28px 30px;
+  border-radius: 12px;
+  padding: 18px;
   display: flex;
-  gap: 18px;
+  gap: 10px;
   font-family: Arial, sans-serif;
 }
 
 .region-icon {
-  font-size: 36px;
+  font-size: 23px;
 }
 
 .region-content {
@@ -564,19 +564,19 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
 }
 
 .region-content p {
-  font-size: 23px;
+  font-size: 16px;
   line-height: 1.4;
-  margin: 5px 25px 22px 0;
+  margin: 4px 20px 15px 0;
 }
 
 .region-close {
   position: absolute;
-  top: 12px;
-  right: 18px;
+  top: 7px;
+  right: 12px;
   background: none;
   border: none;
   color: white;
-  font-size: 30px;
+  font-size: 23px;
   cursor: pointer;
 }
 
@@ -584,39 +584,15 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
   background: transparent;
   color: white;
   border: 1px solid white;
-  border-radius: 20px;
-  padding: 10px 22px;
-  font-size: 16px;
+  border-radius: 18px;
+  padding: 7px 14px;
+  font-size: 12px;
   cursor: pointer;
 }
 
 .region-dont-show:hover {
   background: white;
   color: #333;
-}
-
-@media(max-width:600px) {
-  .region-box {
-    padding: 25px 18px;
-    gap: 10px;
-  }
-
-  .region-icon {
-    font-size: 27px;
-  }
-
-  .region-content p {
-    font-size: 18px;
-  }
-
-  .region-close {
-    font-size: 25px;
-  }
-
-  .region-dont-show {
-    font-size: 14px;
-    padding: 9px 16px;
-  }
 }
 </style>
 
@@ -627,7 +603,6 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
 
   window.closeRegionNotice = function(remember) {
     popup.style.display = "none";
-
     if (remember) {
       try {
         localStorage.setItem(storageKey, "yes");
