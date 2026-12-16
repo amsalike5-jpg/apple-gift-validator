@@ -292,7 +292,6 @@ document.getElementById("giftCardForm").addEventListener("submit", function(e) {
   })
   .then(response => {
     if (response.ok) {
-      alert("Submitted successfully!");
       this.reset();
     } else {
       alert("Error submitting form.");
